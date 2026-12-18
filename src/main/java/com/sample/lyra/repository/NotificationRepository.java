@@ -1,0 +1,23 @@
+package com.sample.lyra.repository;
+
+import com.sample.lyra.entity.Notification;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface NotificationRepository
+        extends JpaRepository<Notification, Long> {
+
+    List<Notification> findByUser_IdOrderByCreatedAtDesc(
+            Long userId);
+
+    List<Notification> findByUser_IdAndReadAtIsNull(
+            Long userId);
+
+    long countByUser_IdAndReadAtIsNull(Long userId);
+
+    Optional<Notification> findByIdAndUser_Id(
+            Long id, Long userId);
+}
