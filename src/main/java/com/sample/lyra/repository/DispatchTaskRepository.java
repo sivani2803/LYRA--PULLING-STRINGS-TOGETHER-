@@ -28,8 +28,23 @@ public interface DispatchTaskRepository
 
     boolean existsByAllocation_Id(Long allocationId);
 
+    
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT d FROM DispatchTask d WHERE d.id = :id")
     Optional<DispatchTask> findByIdForUpdate(
             @Param("id") Long id);
+    
+    @Query("""
+    	    SELECT d.allocation.id
+    	    FROM DispatchTask d
+    	    WHERE d.id = :id
+    	    """)
+    	Optional<Long> findAllocationIdByDispatchId(
+    	        @Param("id") Long id);
+    boolean existsByVolunteer_IdAndAllocation_Need_Id(
+
+            Long volunteerId,
+
+            Long needId
+    );
 }

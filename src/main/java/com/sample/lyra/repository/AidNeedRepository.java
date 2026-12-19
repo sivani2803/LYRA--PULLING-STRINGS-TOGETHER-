@@ -13,6 +13,15 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
+import java.time.LocalDateTime;
+import java.util.Collection;
+import com.sample.lyra.enums.NeedVerificationStatus;
+
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
+
 public interface AidNeedRepository
         extends JpaRepository<AidNeed, Long> {
 
@@ -30,4 +39,28 @@ public interface AidNeedRepository
     @Query("SELECT n FROM AidNeed n WHERE n.id = :id")
     Optional<AidNeed> findByIdForUpdate(
             @Param("id") Long id);
+    
+    @Modifying(
+            clearAutomatically = true,
+            flushAutomatically = true
+    )
+    @Transactional
+    @Query("""
+        UPDATE AidNeed n
+        SET n.verificationStatus = :expiredStatus,
+            n.updatedAt = :now
+        WHERE n.verificationStatus IN :activeStatuses
+        AND n.validUntil <= :now
+        """)
+    int expireOutdatedNeeds(
+
+            @Param("expiredStatus")
+            NeedVerificationStatus expiredStatus,
+
+            @Param("activeStatuses")
+            Collection<NeedVerificationStatus> activeStatuses,
+
+            @Param("now")
+            LocalDateTime now
+    );
 }

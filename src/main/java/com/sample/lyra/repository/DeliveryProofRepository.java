@@ -1,13 +1,13 @@
 package com.sample.lyra.repository;
 
+import java.math.BigDecimal;
+import java.util.Optional;
+
 import com.sample.lyra.entity.DeliveryProof;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
-import java.math.BigDecimal;
-import java.util.Optional;
 
 public interface DeliveryProofRepository
         extends JpaRepository<DeliveryProof, Long> {
@@ -18,7 +18,7 @@ public interface DeliveryProofRepository
     boolean existsByDispatchTask_Id(Long dispatchId);
 
     @Query("""
-        SELECT SUM(p.confirmedQty)
+        SELECT COALESCE(SUM(p.confirmedQty), 0)
         FROM DeliveryProof p
         WHERE p.dispatchTask.allocation.need.id = :needId
         """)
