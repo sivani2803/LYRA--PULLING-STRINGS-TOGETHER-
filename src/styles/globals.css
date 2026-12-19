@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Ivory editorial canvas & high-contrast Midnight ink */
+    --background: 42 40% 96%;
+    --foreground: 204 38% 10%;
+    --card: 40 33% 99%;
+    --card-foreground: 204 38% 10%;
+    --popover: 40 33% 99%;
+    --popover-foreground: 204 38% 10%;
+    /* Forest Green #12372A */
+    --primary: 159 51% 14%;
+    --primary-foreground: 42 40% 96%;
+    /* Emerald #168C72 */
+    --secondary: 167 73% 32%;
+    --secondary-foreground: 42 40% 98%;
+    /* Warm Sand & Sage muted surfaces */
+    --muted: 37 26% 90%;
+    --muted-foreground: 160 11% 38%;
+    --accent: 162 42% 90%;
+    --accent-foreground: 159 51% 14%;
+    /* Critical Red #C73D3D */
+    --destructive: 0 55% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 24% 84%;
+    --input: 35 22% 80%;
+    --ring: 167 73% 32%;
+    --radius: 12px;
+  }
+
+  .dark {
+    /* Midnight #101C24 operational dark surface */
+    --background: 204 38% 10%;
+    --foreground: 42 28% 94%;
+    --card: 204 33% 13%;
+    --card-foreground: 42 28% 94%;
+    --popover: 204 33% 13%;
+    --popover-foreground: 42 28% 94%;
+    --primary: 167 68% 41%;
+    --primary-foreground: 204 38% 10%;
+    --secondary: 159 44% 21%;
+    --secondary-foreground: 42 28% 95%;
+    --muted: 204 27% 18%;
+    --muted-foreground: 145 14% 68%;
+    --accent: 164 42% 18%;
+    --accent-foreground: 162 65% 80%;
+    --destructive: 0 60% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 204 24% 21%;
+    --input: 204 24% 24%;
+    --ring: 167 68% 46%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .editorial-grain {
+    background-image: radial-gradient(rgba(18, 55, 42, 0.04) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  .dark .editorial-grain {
+    background-image: radial-gradient(rgba(220, 204, 181, 0.04) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(160, 12%, 45%, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(167, 73%, 32%, 0.65);
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet map container overrides */
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 1;
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.78) contrast(1.08) saturate(0.85);
+}
